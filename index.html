@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="terang">
+<head>
+  <!-- Pengaturan dasar halaman: encoding, viewport (responsif), dan judul -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Halaman biodata diri lengkap Firda Artyca Puttri, mahasiswa Teknologi Rekayasa Internet.">
+  <title>Biodata Diri – Firda Artyca Puttri</title>
+
+  <!-- CSS dan JavaScript dipisah ke berkas masing-masing (tanpa framework/library) -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Tautan untuk pengguna keyboard agar bisa langsung loncat ke isi halaman -->
+  <a class="lewati" href="#konten">Lewati ke konten utama</a>
+
+  <!-- ============ HEADER: nama situs, jam/tanggal hari ini, tombol tema, dan menu ============ -->
+  <header class="header-atas" id="atas">
+    <div class="bar-atas wadah">
+      <a class="merek" href="#beranda">Biodata Firda</a>
+
+      <!-- Jam dan tanggal hari ini (diisi dan diperbarui oleh script.js) -->
+      <p class="waktu">
+        <span id="tanggal-hari-ini">Memuat tanggal…</span>
+        <span id="jam-sekarang" class="jam">--.--.--</span>
+      </p>
+
+      <!-- Tombol ganti mode terang/gelap (siang/malam) -->
+      <button type="button" id="tombol-tema" class="tombol-tema" aria-pressed="false">
+        <span class="ikon-tema" aria-hidden="true">🌙</span>
+        <span id="label-tema">Mode gelap</span>
+      </button>
+    </div>
+
+    <!-- Menu navigasi: tautan internal ke setiap bagian halaman -->
+    <nav class="nav-utama" aria-label="Navigasi utama">
+      <ul class="wadah">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#data-pribadi">Data Pribadi</a></li>
+        <li><a href="#kontak">Alamat &amp; Kontak</a></li>
+        <li><a href="#keluarga">Keluarga</a></li>
+        <li><a href="#pendidikan">Pendidikan</a></li>
+        <li><a href="#organisasi">Organisasi</a></li>
+        <li><a href="#prestasi">Prestasi</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#pengalaman">Pengalaman</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#hubungi">Hubungi Saya</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="konten">
+
+    <!-- ============ BERANDA: sapaan awal dengan latar langit ============ -->
+    <section class="hero" id="beranda" aria-labelledby="judul-utama">
+      <!-- Hiasan langit: matahari/bulan dan awan (murni CSS, tidak dibaca pembaca layar) -->
+      <div class="benda-langit" aria-hidden="true">
+        <span class="matahari"></span>
+        <span class="bulan"></span>
+      </div>
+      <div class="awan-wadah" aria-hidden="true">
+        <span class="awan awan-1"></span>
+        <span class="awan awan-2"></span>
+        <span class="awan awan-3"></span>
+        <span class="awan awan-4"></span>
+      </div>
+
+      <div class="wadah hero-isi">
+        <div class="hero-teks">
+          <p class="sapaan">Halo, selamat datang di halaman biodata saya.</p>
+          <!-- h1 hanya ada satu di seluruh halaman -->
+          <h1 id="judul-utama">Firda Artyca Puttri</h1>
+          <p class="tagline">Mahasiswa Teknologi Rekayasa Internet yang sedang belajar membangun web, satu halaman demi satu halaman.</p>
+          <p class="hero-aksi">
+            <a class="tombol tombol-terang" href="#pendidikan">Lihat riwayat pendidikan</a>
+            <a class="tombol tombol-bingkai" href="#hubungi">Hubungi saya</a>
+          </p>
+        </div>
+
+        <!-- ASIDE: ringkasan singkat di samping sapaan -->
+        <aside class="ringkasan" aria-labelledby="judul-ringkasan">
+          <h2 id="judul-ringkasan">Ringkasan singkat</h2>
+          <dl>
+            <div><dt>Nama panggilan</dt><dd>Firda</dd></div>
+            <div><dt>Program studi</dt><dd>Teknologi Rekayasa Internet</dd></div>
+            <div><dt>NIM</dt><dd>265830340001</dd></div>
+            <div><dt>Semester</dt><dd>Semester 1 (angkatan 2026)</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 1. DATA PRIBADI ============ -->
+    <section class="bagian" id="data-pribadi" aria-labelledby="judul-data-pribadi">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 id="judul-data-pribadi">Data pribadi</h2>
+          <p>Informasi data diri beserta potret profil Saya.</p>
+        </div>
+
+        <article class="kartu pribadi-grid">
+          <!-- Foto diri formal. Atribut alt wajib ada.
+               GANTI src di bawah dengan foto Anda, contoh: src="foto.jpg" (letakkan foto di folder yang sama). -->
+          <figure class="foto-bingkai">
+            <img src="Firdaa.jpeg"
+              alt="Firdaa.jpeg"
+              width="240" height="320">
+            <figcaption>Potret diri - Firda Artyca Puttri</figcaption>
+          </figure>
+
+          <!-- Daftar data memakai elemen dl (daftar deskripsi): dt = nama data, dd = isinya -->
+          <dl class="daftar-data">
+            <div class="baris"><dt>Nama lengkap</dt><dd>Firda Artyca Puttri</dd></div>
+            <div class="baris"><dt>Nama panggilan</dt><dd>Firda</dd></div>
+           <div class="baris"><dt>Umur</dt>
+          <dd><time id="tgl-lahir" datetime="2008-08-05"><span id="umur">18 tahun</span></time></dd>
+            </div>
+           <div class="baris">
+    <dt>Tanggal Lahir</dt>
+    <dd>
+        <form onsubmit="alert('Birthday berhasil dikirim: ' + document.getElementById('birthday').value); return false;">
+    <label for="birthday">Birthday:</label>
+    <input 
+        type="date"
+        id="birthday"
+        name="birthday"
+        value="2008-08-05"
+        required
+    >
+    <input type="submit" value="Submit">
+</form>
+    </dd>
+</div>
+           
+            <div class="baris"><dt>Tempat Lahir</dt><dd>Timika, Papua Tengah</dd></div>
+            <div class="baris"><dt>Jenis kelamin</dt><dd>Perempuan</dd></div>
+            <div class="baris"><dt>Agama</dt><dd>Islam</dd></div>
+            <div class="baris"><dt>Kewarganegaraan dan suku</dt><dd>Warga Negara Indonesia; Suku Jawa</dd></div>
+            <div class="baris"><dt>Golongan darah</dt><dd>-</dd></div>
+            <div class="baris"><dt>Tinggi dan berat badan</dt><dd>156 cm dan 59 kg</dd></div>
+            <div class="baris"><dt>Status pernikahan</dt><dd>Belum menikah</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 2. ALAMAT DAN KONTAK ============ -->
+    <section class="bagian" id="kontak" aria-labelledby="judul-kontak">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 id="judul-kontak">Alamat dan kontak</h2>
+          
+        </div>
+
+        <div class="grid-dua">
+          <article class="kartu">
+            <h3>Alamat</h3>
+            <dl class="daftar-data">
+              <div class="baris"><dt>Alamat asal lengkap</dt>
+                <dd>Jl. Hassanuddin, RT 017/RW 001, Kelurahan Pasar Sentral, Kecamatan Mimika Baru</dd></div>
+              <div class="baris"><dt>Alamat domisili saat ini</dt>
+                <dd>Jl. Hassanuddin, RT 017/RW 001, Kelurahan Pasar Sentral, Kecamatan Mimika Baru</dd></div>
+            </dl>
+          </article>
+
+          <article class="kartu">
+            <h3>Kontak dan media sosial</h3>
+            <dl class="daftar-data">
+              <div class="baris"><dt>Nomor HP/WhatsApp</dt><dd>082142090***</dd></div>
+              <div class="baris"><dt>Email pribadi</dt><dd><a href="firnovaclarity_@gmail.com">firnovaclarity_@gmail.com</a></dd></div>
+              <div class="baris"><dt>Email kampus</dt><dd><a href="info@pat.ac.id">info@pat.ac.id</a></dd></div>
+              <div class="baris"><dt>Media sosial</dt>
+                <dd>
+                  <ul class="tautan-sosial">
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram: ooo_firdaartyca.p</a></li>
+                  </ul>
+                </dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. DATA KELUARGA ============ -->
+    <section class="bagian" id="keluarga" aria-labelledby="judul-keluarga">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 id="judul-keluarga">Data keluarga</h2>
+          <p>Orang-orang yang selalu menjadi tempat saya pulang.</p>
+        </div>
+
+        <article class="kartu">
+          <dl class="daftar-data">
+            <div class="baris"><dt>Nama ayah dan pekerjaan</dt><dd>Supriyanto, Karyawan</dd></div>
+            <div class="baris"><dt>Nama ibu dan pekerjaan</dt><dd>Saptiyani, Ibu Rumah Tangga</dd></div>
+            <div class="baris"><dt>Urutan anak</dt><dd>Anak ke-2 dari 4 bersaudara</dd></div>
+            <div class="baris"><dt>Nama saudara kandung</dt>
+              <dd>
+                <ul class="daftar-biasa">
+                  <li>Nur Latif Listiyanto (kakak)</li>
+                  <li>Annisa Nova Priyani (adik)</li>
+                  <li>Alifa Despriani Lafisa (adik)</li>
+                </ul>
+              </dd></div>
+            <div class="baris"><dt>Alamat orang tua</dt>
+              <dd>Jl. Hassanuddin, RT 017/RW 001, Kelurahan Pasar Sentral, Kecamatan Mimika Baru</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 4–8. RIWAYAT PENDIDIKAN (TIMELINE + AKORDEON) ============ -->
+    <section class="bagian" id="pendidikan" aria-labelledby="judul-pendidikan">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 id="judul-pendidikan">Riwayat pendidikan</h2>
+          <p>Perjalanan belajar saya dari TK/PAUD sampai perguruan tinggi. Klik tiap jenjang untuk membuka rinciannya.</p>
+          <!-- Tombol ini bekerja lewat script.js -->
+          <p class="kontrol-akordeon">
+            <button type="button" class="tombol tombol-kecil" id="buka-semua">Buka semua</button>
+            <button type="button" class="tombol tombol-kecil tombol-bingkai-gelap" id="tutup-semua">Tutup semua</button>
+          </p>
+        </div>
+
+        <!-- Daftar berurut (ol) karena riwayat pendidikan punya urutan waktu -->
+        <ol class="timeline">
+
+          <!-- Jenjang 1: TK/PAUD (jika tidak pernah menempuh, tulis "Tidak menempuh") -->
+          <li class="tl-item">
+            <span class="tl-titik" aria-hidden="true"></span>
+            <article class="tl-kartu">
+              <h3 class="tl-judul">
+                <button type="button" class="akordeon-tombol" id="tombol-tk" aria-expanded="false" aria-controls="panel-tk">
+                  <span class="tl-nama">TK/PAUD – TK Kartika</span>
+                  <span class="tl-tahun">2013 – 2014</span>
+                  <span class="tl-panah" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="akordeon-panel" id="panel-tk" role="region" aria-labelledby="tombol-tk">
+                <div class="akordeon-isi">
+                  <dl class="daftar-data">
+                    <div class="baris"><dt>Nama TK/PAUD</dt><dd>TK Kartika</dd></div>
+                    <div class="baris"><dt>Kota/kabupaten</dt><dd>Mimika</dd></div>
+                    <div class="baris"><dt>Tahun masuk dan lulus</dt><dd>2012 – 2014</dd></div>
+                    <div class="baris"><dt>Kenangan atau kegiatan berkesan</dt><dd>Lomba mewarnai dan tampil menari saat acara perpisahan.</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Jenjang 2: SD/MI -->
+          <li class="tl-item">
+            <span class="tl-titik" aria-hidden="true"></span>
+            <article class="tl-kartu">
+              <h3 class="tl-judul">
+                <button type="button" class="akordeon-tombol" id="tombol-sd" aria-expanded="false" aria-controls="panel-sd">
+                  <span class="tl-nama">SD/MI – SD Negeri 1 Mimika</span>
+                  <span class="tl-tahun">2014 – 2020</span>
+                  <span class="tl-panah" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="akordeon-panel" id="panel-sd" role="region" aria-labelledby="tombol-sd">
+                <div class="akordeon-isi">
+                  <dl class="daftar-data">
+                    <div class="baris"><dt>Nama sekolah</dt><dd>SD Negeri 1 (Pindahan sari SD  Babbul Jannah)</dd></div>
+                    <div class="baris"><dt>Alamat sekolah</dt><dd>Jl. Irigasi, Kelurahan Pasar Sentral, Distrik Mimika Baru</dd></div>
+                    <div class="baris"><dt>Tahun masuk dan lulus</dt><dd>2014 – 2020</dd></div>
+                    <div class="baris"><dt>Nama wali kelas</dt><dd>Ibu Theresia (kelas 6)</dd></div>
+                    <div class="baris"><dt>Kenangan atau kegiatan berkesan</dt><dd>Aktif dalam kegiatan perkemahan sabtu-minggu (Persami) Pramuka.</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Jenjang 3: SMP/MTs -->
+          <li class="tl-item">
+            <span class="tl-titik" aria-hidden="true"></span>
+            <article class="tl-kartu">
+              <h3 class="tl-judul">
+                <button type="button" class="akordeon-tombol" id="tombol-smp" aria-expanded="false" aria-controls="panel-smp">
+                  <span class="tl-nama">SMP/MTs – SMP Negeri 7 Mimika</span>
+                  <span class="tl-tahun">2020 – 2023</span>
+                  <span class="tl-panah" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="akordeon-panel" id="panel-smp" role="region" aria-labelledby="tombol-smp">
+                <div class="akordeon-isi">
+                  <dl class="daftar-data">
+                    <div class="baris"><dt>Nama sekolah</dt><dd>SMP Negeri 7 Mimika</dd></div>
+                    <div class="baris"><dt>Alamat sekolah</dt><dd>Jl. Nawaripi, Kecamatan Wania</dd></div>
+                    <div class="baris"><dt>Tahun masuk dan lulus</dt><dd>2020 – 2023</dd></div>
+                    <div class="baris"><dt>Ekstrakurikuler </dt><dd>Pramuka</dd></div>
+                    <div class="baris"><dt>Pelajaran favorit</dt><dd>Bahasa Inggris</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Jenjang 4: SMA/SMK/MA sederajat -->
+          <li class="tl-item">
+            <span class="tl-titik" aria-hidden="true"></span>
+            <article class="tl-kartu">
+              <h3 class="tl-judul">
+                <button type="button" class="akordeon-tombol" id="tombol-sma" aria-expanded="false" aria-controls="panel-sma">
+                  <span class="tl-nama">SMA/SMK/MA – SMKS YPMNU</span>
+                  <span class="tl-tahun">2023 – 2026</span>
+                  <span class="tl-panah" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="akordeon-panel" id="panel-sma" role="region" aria-labelledby="tombol-sma">
+                <div class="akordeon-isi">
+                  <dl class="daftar-data">
+                    <div class="baris"><dt>Nama sekolah</dt><dd>SMKS YPMNU (Pindahan dari SMK Bina Sejahtera Mandiri)</dd></div>
+                    <div class="baris"><dt>Jurusan/peminatan</dt><dd>Rekayasa Perangkat Lunak (RPL)</dd></div>
+                    <div class="baris"><dt>Alamat sekolah</dt><dd>Jl. Nawaripi Dalam, Gang Bahagia, Kecamatan Wania, Kabupaten Mimika</dd></div>
+                    <div class="baris"><dt>Tahun masuk dan lulus</dt><dd>2023 – 2026</dd></div>
+                    <div class="baris"><dt>Organisasi dan jabatan</dt><dd><ul style="margin: 0; padding-left: 20px;">
+                      <li>Anggota OSIS (SMK Bina Sejahtera Mandiri)<li>Pasus Wakil Umum (Pondok Pesantren)</li><li>Pasus Wakil Kamar (Pondok Pesantren)</li><li>Ketua Piket (Pondok Pesantren)</li><li>Sekertaris</li></ul></dd></div>
+                    <div class="baris"><dt>Prestasi</dt><dd>
+                      <ul style="margin: 0; padding-left: 20px;">
+                        <li>Lomba PBB tingkat Kabupaten</li>
+                        <li>Lomba story telling tingkat Sekolah</li>
+                        <li>Lomba public speaking tingkat Kabupaten</li>
+                        <li>Lomba puisi tingkat Kecamatan</li>
+                      </ul>
+                    </dd></div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Jenjang 5: Perguruan tinggi (dibuka otomatis saat halaman dimuat) -->
+          <li class="tl-item">
+            <span class="tl-titik" aria-hidden="true"></span>
+            <article class="tl-kartu">
+              <h3 class="tl-judul">
+                <button type="button" class="akordeon-tombol" id="tombol-pt" aria-expanded="false" aria-controls="panel-pt" data-awal="buka">
+                  <span class="tl-nama">Perguruan tinggi – Politeknik Amamapare</span>
+                  <span class="tl-tahun">2026 – sekarang</span>
+                  <span class="tl-panah" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="akordeon-panel" id="panel-pt" role="region" aria-labelledby="tombol-pt">
+                <div class="akordeon-isi">
+                  <dl class="daftar-data">
+                    <div class="baris"><dt>Nama perguruan tinggi</dt><dd>Politeknik Amamapare</dd></div>
+                    <div class="baris"><dt>Fakultas/jurusan</dt><dd>Jurusan Teknologi Informasi</dd></div>
+                    <div class="baris"><dt>Program studi</dt><dd>Teknologi Rekayasa Internet</dd></div>
+                    <div class="baris"><dt>Jenjang</dt><dd>D4</dd></div>
+                    <div class="baris"><dt>NIM</dt><dd>265830340001</dd></div>
+                    <div class="baris"><dt>Angkatan dan semester saat ini</dt><dd>Angkatan 2026, semester 1</dd></div>
+                    <div class="baris"><dt>Mata kuliah favorit</dt><dd>Bahasa Inggris</dd></div>
+                    <div class="baris"><dt>Target tahun lulus</dt><dd>2030</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 9. ORGANISASI DAN KEPANITIAAN ============ -->
+    <section class="bagian" id="organisasi" aria-labelledby="judul-organisasi">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 id="judul-organisasi">Organisasi dan kepanitiaan</h2>
+          <p>Tempat saya belajar bekerja sama dan memimpin.</p>
+        </div>
+
+        <ul class="grid-tiga daftar-kartu">
+          <li>
+            <article class="kartu kartu-kecil">
+              <h3>OSIS SMK Bina Sejahtera Mandiri</h3>
+              <p><strong>Jabatan:</strong> Anggota</p>
+              <p><strong>Periode:</strong> 2024 – 2025</p>
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-kecil">
+              <h3>Pondok Pesantren (SMK BSM)</h3>
+              <p><strong>Jabatan:</strong> Wakil Umum</p>
+              <p><strong>Periode:</strong> 2025 – 2025</p>
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-kecil">
+              <h3>Pondok Pesantren (SMK BSM)</h3>
+              <p><strong>Jabatan:</strong> Wakil Kamar</p>
+              <p><strong>Periode:</strong> 2024 – 2025</p>
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-kecil">
+              <h3>Pondok Pesantren (SMK BSM)</h3>
+              <p><strong>Jabatan:</strong> Ketua Piket</p>
+              <p><strong>Periode:</strong> 2024 – 2025</p>
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-kecil">
+              <h3>Pondok Pesantren (SMK BSM)</h3>
+              <p><strong>Jabatan:</strong> Sekertaris English Club Ekstrakurikuler</p>
+              <p><strong>Periode:</strong> 2024 – 2025</p>
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-kecil">
+              <h3>HIMA prodi TRI</h3>
+              <p><strong>Jabatan:</strong> Anggota</p>
+              <p><strong>Periode:</strong> 2026 – Sampai sekarang</p>
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-kecil">
+              <h3>Panitia Pengajian Akhir Tahun</h3>
+              <p><strong>Jabatan:</strong> Koordinasi Konsumsi</p>
+              <p><strong>Periode:</strong> 2026 – 2027</p>
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-kecil">
+              <h3>Panitia Festival Teknologi Rekayasa Internet</h3>
+              <p><strong>Jabatan:</strong> MC</p>
+              <p><strong>Periode:</strong> 2026 – 2026</p>
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-kecil">
+              <h3>Panitia Dies Natalis Kampus</h3>
+              <p><strong>Jabatan:</strong> MC</p>
+              <p><strong>Periode:</strong> 2026 – 2026</p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 10. PRESTASI DAN SERTIFIKAT ============ -->
+    <section class="bagian" id="prestasi" aria-labelledby="judul-prestasi">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 id="judul-prestasi">Prestasi dan sertifikat</h2>
+          <p>Lomba dan sertifikasi yang pernah saya ikuti.</p>
+        </div>
+
+        <div class="kartu tabel-gulir">
+          <table>
+            <caption>Daftar prestasi dan sertifikat</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nama lomba atau sertifikasi</th>
+                <th scope="col">Penyelenggara dan tingkat</th>
+                <th scope="col">Tahun</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lomba PBB (Peraturan Baris-Berbaris)</td>
+                <td>Dinas Pemuda dan Olahraga (Dispora) , tingkat Kabupaten</td>
+                <td>2023 & 2024</td>
+              </tr>
+              <tr>
+                <td>Lomba story telling</td>
+                <td>Pihak Sekolah , tingkat Sekolah</td>
+                <td>2023</td>
+              </tr>
+              <tr>
+                <td>Lomba public speaking</td>
+                <td>Panitia Kabupaten, tingkat Kabupaten</td>
+                <td>2024</td>
+              </tr>
+              <tr>
+                <td>Lomba Puisi</td>
+                <td>- , tingkat kecamatan</td>
+                <td>2026</td>
+              </tr>
+              <tr>
+                <td>Lomba Menari</td>
+                <td>Pihak Sekolah, Tingkat Sekolah</td>
+                <td>2022</td>
+              </tr>
+              <tr>
+                <td>Lomba Kegiatan Kepramukaan Terpadu (Menginap)</td>
+                <td>Panitia Kecamatan, Tingkat kecamatan</td>
+                <td>2016</td>
+              </tr>
+              <tr>
+                <td>Lomba FAS (Festival Kreasi Anak Soleh) Tilawah</td>
+                <td>PPG, tingkat Kabupaten terbatas</td>
+                <td>2016</td>
+              </tr>
+              <tr>
+                <td>Lomba Pasanggiri </td>
+                <td>PPG, tingkat Kabupaten terbatas</td>
+                <td>2026</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11. KEAHLIAN DAN BAHASA (diisi script.js dari array/objek lewat perulangan) ============ -->
+    <section class="bagian" id="keahlian" aria-labelledby="judul-keahlian">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 id="judul-keahlian">Keahlian dan bahasa</h2>
+          <p>Level keahlian ditampilkan dalam persentase.</p>
+        </div>
+
+        <noscript><p class="kartu">Aktifkan JavaScript untuk melihat daftar keahlian.</p></noscript>
+
+        <div class="grid-dua">
+          <article class="kartu">
+            <h3>Hard skill</h3>
+            <ul class="daftar-bar" id="daftar-hard-skill"></ul>
+          </article>
+
+          <article class="kartu">
+            <h3>Bahasa yang dikuasai</h3>
+            <ul class="daftar-bar" id="daftar-bahasa"></ul>
+          </article>
+
+          <article class="kartu">
+            <h3>Soft skill</h3>
+            <ul class="daftar-chip" id="daftar-soft-skill"></ul>
+          </article>
+
+          <article class="kartu">
+            <h3>Perangkat lunak yang dikuasai</h3>
+            <ul class="daftar-chip" id="daftar-perangkat"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12. PENGALAMAN DAN PROYEK ============ -->
+    <section class="bagian" id="pengalaman" aria-labelledby="judul-pengalaman">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 id="judul-pengalaman">Pengalaman dan proyek</h2>
+          <p>Pengalaman kerja, karya, dan kegiatan sosial.</p>
+        </div>
+
+        <div class="grid-tiga">
+          <article class="kartu">
+            <h3>Magang / kerja paruh waktu</h3>
+            <ul class="daftar-biasa">
+              <li>Belum menempuh (saat ini fokus penuh pada kegiatan akademik perkuliahan).</li>
+            </ul>
+          </article>
+
+          <article class="kartu">
+            <h3>Proyek atau karya</h3>
+            <ul class="daftar-biasa">
+              <li><a href="#" target="_blank" rel="noopener">Halaman Biodata Diri Interaktif (HTML, CSS, JavaScript)</a>.</li>
+            </ul>
+          </article>
+
+          <article class="kartu">
+            <h3>Kegiatan sosial / volunteer</h3>
+            <ul class="daftar-biasa">
+              <li>Relawan pengajar mengaji dan penanam nilai keagamaan bagi anak-anak di masjid.</li>
+              <li>Kepanitiaan acara perpisahan/kegiatan sekolah.</li>
+              <li>Pasus santri : Bertanggung jawab menegakkan kedisiplinan, ketertiban umum, dan mengoordinasikan prosedur harian santri.</li>
+              <li>Aktif dalam aksi sosial kepramukaan dan kegiatan perkemahan bersama sekolah.</li>
+              <li>Sukarelawan aksi bakti sosial dan interaksi edukatif bersama saudara kita di Yayasan Tunanetra.</li>
+              <li>Kepanitiaan acara pengajian akhir tahun sebagai koordinator konsumsi dan logistik makanan jamaah.</li>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 13. PROFIL PRIBADI ============ -->
+    <section class="bagian" id="profil" aria-labelledby="judul-profil">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 id="judul-profil">Profil pribadi</h2>
+          <p>Sedikit tentang apa yang saya suka dan ke mana saya ingin melangkah.</p>
+        </div>
+
+        <div class="grid-dua">
+          <article class="kartu">
+            <h3>Hobi dan minat</h3>
+            <ul class="daftar-biasa">
+              <li>Menonton film</li>
+              <li>Mendengarkan musik</li>
+              <li>Jalan-jalan</li>
+              <li>Bernyanyi</li>
+              <li>Mendengarkan Podcast</li>
+              <li>Menari</li>
+            </ul>
+          </article>
+
+          <article class="kartu kartu-motto">
+            <h3>Motto hidup</h3>
+            <blockquote>
+              <p>Mari bertumbuh, bersembuh, dan bermaaf pada diri sendiri - karena kegigihan sejati lahir dari kedamaian hati yang selalu optimis melihat masa depan.</p>
+            </blockquote>
+          </article>
+
+          <article class="kartu">
+            <h3>Cita-cita dan rencana karier</h3>
+            <p>Calon profesional teknologi yang fokus pada pengembangan solusi digital yang halal, inovatif, dan membawa manfaat nyata bagi masyarakat.</p>
+          </article>
+
+          <article class="kartu">
+            <h3>Kelebihan dan hal yang ingin diperbaiki</h3>
+            <p><strong>Kelebihan:</strong></p>
+            <ul class="daftar-biasa">
+              <li>Memiliki rasa tanggung jawab.</li>
+              <li>Mudah bekerja sama dalam tim.</li>
+              <li>Rasa empati tinggi.</li>
+              <li>Mampu berbicara di depan umum</li>
+            </ul>
+            <p><strong>Ingin diperbaiki:</strong></p>
+            <ul class="daftar-biasa">
+              <li>Mengembangkan kemampuan logika matematika dan perhitungan.</li>
+              <li>Meningkatkan ketelitian dalam penulisan kode (coding).</li>
+              <li>Memperluas kosakata bahasa Inggris teknis.</li>
+              <li>Kemampuan dalam beradaptasi dengan aplikasi baru.</li>
+              <li>Tidak menunda-nunda pekerjaan.</li>
+              <li>Mempunyai daya ingat yang baik dan lama.</li>
+            </ul>
+          </article>
+
+          <article class="kartu kartu-lebar">
+            <h3>Deskripsi singkat diri</h3>
+            <p>Saya Firda, mahasiswi program studi Teknologi Rekayasa Internet. Bagi saya, setiap tantangan yang pernah saya lalui adalah proses berharga untuk mendewasakan diri. Ke depannya, saya ingin fokus menuju masa depan yang saya impikan; sebuah masa depan di mana saya bisa menjalani hidup dengan lebih tenang, bahagia, serta mampu memberikan kebahagiaan bagi orang-orang terdekat di sekitar saya.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FORM "HUBUNGI SAYA" (divalidasi oleh script.js) ============ -->
+    <section class="bagian" id="hubungi" aria-labelledby="judul-hubungi">
+      <div class="wadah wadah-sempit">
+        <div class="kepala-bagian">
+          <h2 id="judul-hubungi">Hubungi saya</h2>
+          <p>Isi formulir berikut untuk mengirim pesan. Semua kolom wajib diisi.</p>
+        </div>
+
+        <!-- novalidate: validasi bawaan browser dimatikan agar pesan error dikendalikan script.js -->
+        <form class="kartu form-hubungi" id="form-hubungi" novalidate>
+          <div class="kolom">
+            <label for="input-nama">Nama</label>
+            <input type="text" id="input-nama" name="nama" autocomplete="name" aria-describedby="galat-nama">
+            <p class="galat" id="galat-nama"></p>
+          </div>
+
+          <div class="kolom">
+            <label for="input-email">Email</label>
+            <input type="email" id="input-email" name="email" autocomplete="email" aria-describedby="galat-email">
+            <p class="galat" id="galat-email"></p>
+          </div>
+
+          <div class="kolom">
+            <label for="input-subjek">Subjek</label>
+            <input type="text" id="input-subjek" name="subjek" aria-describedby="galat-subjek">
+            <p class="galat" id="galat-subjek"></p>
+          </div>
+
+          <div class="kolom">
+            <label for="input-pesan">Pesan</label>
+            <textarea id="input-pesan" name="pesan" rows="5" aria-describedby="galat-pesan"></textarea>
+            <p class="galat" id="galat-pesan"></p>
+          </div>
+
+          <div class="aksi-form">
+            <button type="submit" class="tombol">Kirim pesan</button>
+          </div>
+
+          <!-- Pesan hasil pengiriman (sukses) muncul di sini -->
+          <p class="status-form" id="status-form" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer-bawah">
+    <div class="wadah">
+      <p>Dibuat oleh Firda Artyca Puttri (NIM 265830340001) untuk Tugas Praktikum Pemrograman Web.</p>
+      <p>Program Studi Teknologi Rekayasa Internet &copy; <span id="tahun-footer">2026</span></p>
+      <p><a href="#atas">Kembali ke atas halaman</a></p>
+    </div>
+  </footer>
+
+  <!-- Tombol "Kembali ke atas": muncul saat halaman digulir (diatur script.js) -->
+  <button type="button" id="tombol-atas" class="tombol-atas" aria-label="Kembali ke atas">
+    <span aria-hidden="true">↑</span>
+  </button>
+</body>
+</html>
